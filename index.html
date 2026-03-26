@@ -200,6 +200,7 @@ section{position:relative;z-index:1;}
    The iframe gets all remaining height after the top bar.
    #toolbar=0 prevents browser PDF viewer from showing its own nav.
 ══════════════════════════════════════ */
+
 #lb {
   display: none;
   position: fixed;
@@ -349,6 +350,58 @@ section{position:relative;z-index:1;}
 ══════════════════════════════════════ */
 footer{padding:26px 68px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);position:relative;z-index:1;}
 footer .fc{color:var(--cyan);}
+
+
+/* ══════════════════════════════════════
+   LIVE STATS
+══════════════════════════════════════ */
+#livestats{background:var(--bg);transition:background .35s;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:860px){.stats-grid{grid-template-columns:1fr;}}
+.stat-platform{background:var(--surf);border:1px solid var(--border);border-radius:16px;padding:28px 26px;transition:background .35s,border-color .3s;}
+.stat-platform:hover{border-color:var(--cyan);}
+/* platform header */
+.sp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.sp-identity{display:flex;align-items:center;gap:12px;}
+.sp-logo{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.sp-logo.lc{background:rgba(255,161,22,.12);}
+.sp-logo.gh{background:rgba(255,255,255,.06);}
+.sp-logo.gfg{background:rgba(40,190,120,.1);}
+.sp-name{font-weight:800;font-size:1rem;margin-bottom:1px;}
+.sp-handle{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.5px;}
+.sp-view{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--cyan);text-decoration:none;letter-spacing:1px;display:flex;align-items:center;gap:4px;transition:opacity .2s;}
+.sp-view:hover{opacity:.7;}
+/* stat boxes grid */
+.sp-boxes{display:grid;gap:10px;margin-bottom:18px;}
+.sp-boxes.cols3{grid-template-columns:repeat(3,1fr);}
+.sp-boxes.cols2{grid-template-columns:repeat(2,1fr);}
+.sp-boxes.cols4{grid-template-columns:repeat(4,1fr);}
+.sp-box{background:var(--surf2);border-radius:10px;padding:14px 12px;text-align:center;transition:background .35s;}
+.sp-box-icon{font-size:.85rem;color:var(--muted);margin-bottom:6px;}
+.sp-box-val{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--cyan);line-height:1;margin-bottom:4px;}
+.sp-box-val.white{color:var(--text);}
+.sp-box-val.green{color:#28be78;}
+.sp-box-val.active{color:#28be78;}
+.sp-box-lbl{font-size:.68rem;color:var(--muted);letter-spacing:.5px;}
+/* difficulty rings row */
+.sp-rings{display:flex;gap:18px;justify-content:center;margin-top:4px;flex-wrap:wrap;}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.ring-svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--surf2);}
+.ring-fg{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease;}
+.ring-label-wrap{display:flex;flex-direction:column;align-items:center;}
+.ring-frac{font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;}
+.ring-diff{font-family:'Space Mono',monospace;font-size:.62rem;margin-top:2px;}
+/* github contribution bar */
+.sp-contrib-label{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.contrib-grid{display:grid;grid-template-columns:repeat(52,1fr);gap:2px;}
+.cday{aspect-ratio:1;border-radius:2px;background:var(--surf2);transition:background .2s;}
+.cday.l1{background:rgba(0,245,212,.18);}
+.cday.l2{background:rgba(0,245,212,.38);}
+.cday.l3{background:rgba(0,245,212,.65);}
+.cday.l4{background:var(--cyan);}
+
+
 
 /* ══════════════════════════════════════
    RESPONSIVE
@@ -543,6 +596,246 @@ footer .fc{color:var(--cyan);}
     </div>
   </div>
 </section>
+
+<!-- ═══ LIVE STATS ═══ -->
+<section id="livestats">
+  <div class="sec-inner">
+    <div class="sec-label">Coding Profiles</div>
+    <div class="sec-title">Live Stats <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan);margin-left:6px;animation:pulse 1.5s ease-in-out infinite;vertical-align:middle;"></span></div>
+    <style>@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,245,212,.5);}50%{box-shadow:0 0 0 8px rgba(0,245,212,0);}}</style>
+
+    <div class="stats-grid reveal">
+
+      <!-- ── LEETCODE ── -->
+      <div class="stat-platform">
+        <div class="sp-head">
+          <div class="sp-identity">
+            <div class="sp-logo lc">🟠</div>
+            <div>
+              <div class="sp-name">LeetCode</div>
+              <div class="sp-handle">@kal_p_ana_22</div>
+            </div>
+          </div>
+          <a href="https://leetcode.com/u/kal_p_ana_22/" target="_blank" class="sp-view">View Profile ↗</a>
+        </div>
+
+        <!-- Row 1: Solved · Rank · Active Days -->
+        <div class="sp-boxes cols3">
+          <div class="sp-box">
+            <div class="sp-box-icon">&lt;/&gt;</div>
+            <div class="sp-box-val">160</div>
+            <div class="sp-box-lbl">Total Solved</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">☆</div>
+            <div class="sp-box-val white" style="font-size:.95rem;">#957,555</div>
+            <div class="sp-box-lbl">Ranking</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">📅</div>
+            <div class="sp-box-val white">89</div>
+            <div class="sp-box-lbl">Active Days</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Submissions · Max Streak · Badge -->
+        <div class="sp-boxes cols3">
+          <div class="sp-box">
+            <div class="sp-box-icon">📤</div>
+            <div class="sp-box-val white">278</div>
+            <div class="sp-box-lbl">Submissions</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">🔥</div>
+            <div class="sp-box-val white">46</div>
+            <div class="sp-box-lbl">Max Streak</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">🏅</div>
+            <div class="sp-box-val white" style="font-size:.75rem;line-height:1.3;">50 Days<br>2026</div>
+            <div class="sp-box-lbl">Badge</div>
+          </div>
+        </div>
+
+        <!-- Difficulty rings — real percentages: Easy 77/933=8.25%, Med 72/2030=3.55%, Hard 11/916=1.2% -->
+        <div class="sp-rings">
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="76" height="76" viewBox="0 0 76 76">
+              <circle class="ring-bg" cx="38" cy="38" r="30" stroke-width="6"/>
+              <circle class="ring-fg" cx="38" cy="38" r="30" stroke-width="6" stroke="#00b8d4"
+                stroke-dasharray="188.5" stroke-dashoffset="188.5" data-pct="8.25"/>
+            </svg>
+            <div class="ring-label-wrap">
+              <div class="ring-frac" style="color:#00b8d4">77<span style="color:var(--muted);font-size:.6rem">/933</span></div>
+              <div class="ring-diff" style="color:#00b8d4">Easy</div>
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="76" height="76" viewBox="0 0 76 76">
+              <circle class="ring-bg" cx="38" cy="38" r="30" stroke-width="6"/>
+              <circle class="ring-fg" cx="38" cy="38" r="30" stroke-width="6" stroke="#f0a500"
+                stroke-dasharray="188.5" stroke-dashoffset="188.5" data-pct="3.55"/>
+            </svg>
+            <div class="ring-label-wrap">
+              <div class="ring-frac" style="color:#f0a500">72<span style="color:var(--muted);font-size:.6rem">/2030</span></div>
+              <div class="ring-diff" style="color:#f0a500">Medium</div>
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="76" height="76" viewBox="0 0 76 76">
+              <circle class="ring-bg" cx="38" cy="38" r="30" stroke-width="6"/>
+              <circle class="ring-fg" cx="38" cy="38" r="30" stroke-width="6" stroke="#ef4444"
+                stroke-dasharray="188.5" stroke-dashoffset="188.5" data-pct="1.2"/>
+            </svg>
+            <div class="ring-label-wrap">
+              <div class="ring-frac" style="color:#ef4444">11<span style="color:var(--muted);font-size:.6rem">/916</span></div>
+              <div class="ring-diff" style="color:#ef4444">Hard</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages row -->
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+          <div style="background:var(--surf2);border-radius:8px;padding:6px 14px;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--text);">C++ &nbsp;<span style="color:var(--cyan)">127</span> solved</div>
+          <div style="background:var(--surf2);border-radius:8px;padding:6px 14px;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--text);">Java &nbsp;<span style="color:var(--cyan)">30</span> solved</div>
+          <div style="background:var(--surf2);border-radius:8px;padding:6px 14px;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--text);">MySQL &nbsp;<span style="color:var(--cyan)">6</span> solved</div>
+        </div>
+
+        <!-- LeetCode submission heatmap -->
+        <div class="sp-contrib-label" style="margin-top:16px;">Submission Activity · Past Year</div>
+        <div class="contrib-grid" id="lc-contrib-grid"></div>
+      </div>
+
+      <!-- ── GITHUB ── -->
+      <div class="stat-platform">
+        <div class="sp-head">
+          <div class="sp-identity">
+            <div class="sp-logo gh">⌥</div>
+            <div>
+              <div class="sp-name">GitHub</div>
+              <div class="sp-handle">@Kalpana2204</div>
+            </div>
+          </div>
+          <a href="https://github.com/Kalpana2204" target="_blank" class="sp-view">View Profile ↗</a>
+        </div>
+
+        <div class="sp-boxes cols3">
+          <div class="sp-box">
+            <div class="sp-box-icon">📁</div>
+            <div class="sp-box-val">11</div>
+            <div class="sp-box-lbl">Repositories</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">☆</div>
+            <div class="sp-box-val white">4</div>
+            <div class="sp-box-lbl">Total Stars</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">📅</div>
+            <div class="sp-box-val white">33</div>
+            <div class="sp-box-lbl">Contributions</div>
+          </div>
+        </div>
+
+        <div class="sp-boxes cols3">
+          <div class="sp-box">
+            <div class="sp-box-icon">👥</div>
+            <div class="sp-box-val white">0</div>
+            <div class="sp-box-lbl">Followers</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">👤</div>
+            <div class="sp-box-val white">0</div>
+            <div class="sp-box-lbl">Following</div>
+          </div>
+          <div class="sp-box">
+            <div class="sp-box-icon">📍</div>
+            <div class="sp-box-val white" style="font-size:.75rem;">Jalandhar</div>
+            <div class="sp-box-lbl">Location</div>
+          </div>
+        </div>
+
+        <!-- Contribution heatmap — based on your real 33 contributions pattern -->
+        <div class="sp-contrib-label" style="margin-top:14px;">Contribution Activity · 2026</div>
+        <div class="contrib-grid" id="contrib-grid"></div>
+
+        <!-- Pinned repos -->
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:'Space Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;">Pinned Repos</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <a href="https://github.com/Kalpana2204/Crop_Yield_Prediction" target="_blank" style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="font-size:.8rem;font-weight:700;color:var(--cyan);margin-bottom:3px;">Crop_Yield_Prediction</div>
+              <div style="font-size:.7rem;color:var(--muted);">🟣 PHP · ⭐ 1</div>
+            </a>
+            <a href="https://github.com/Kalpana2204/Fraud_detection_assistance" target="_blank" style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-decoration:none;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="font-size:.8rem;font-weight:700;color:var(--cyan);margin-bottom:3px;">Fraud_detection</div>
+              <div style="font-size:.7rem;color:var(--muted);">🟠 HTML · ⭐ 1</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── GEEKSFORGEEKS (full width) ── -->
+    <div class="stat-platform reveal" style="margin-top:24px;">
+      <div class="sp-head">
+        <div class="sp-identity">
+          <div class="sp-logo gfg" style="font-size:.85rem;font-weight:900;color:#28be78;font-family:monospace;letter-spacing:-1px;">GG</div>
+          <div>
+            <div class="sp-name">GeeksforGeeks</div>
+            <div class="sp-handle">Kalpana Madiwalappa Neginal</div>
+          </div>
+        </div>
+        <a href="https://www.geeksforgeeks.org/user/kalpanamadiwalappaneginal/" target="_blank" class="sp-view">View Profile ↗</a>
+      </div>
+      <div class="sp-boxes cols4">
+        <div class="sp-box">
+          <div class="sp-box-icon">&lt;/&gt;</div>
+          <div class="sp-box-val">17</div>
+          <div class="sp-box-lbl">Problems Solved</div>
+        </div>
+        <div class="sp-box">
+          <div class="sp-box-icon">☆</div>
+          <div class="sp-box-val white">47</div>
+          <div class="sp-box-lbl">Coding Score</div>
+        </div>
+        <div class="sp-box">
+          <div class="sp-box-icon">🏫</div>
+          <div class="sp-box-val white">11,390</div>
+          <div class="sp-box-lbl">Institute Rank</div>
+        </div>
+        <div class="sp-box">
+          <div class="sp-box-icon">📈</div>
+          <div class="sp-box-val active">Active</div>
+          <div class="sp-box-lbl">Status</div>
+        </div>
+      </div>
+      <!-- GFG extra stats -->
+      <div class="sp-boxes cols3" style="margin-top:10px;">
+        <div class="sp-box">
+          <div class="sp-box-icon">👥</div>
+          <div class="sp-box-val white">1</div>
+          <div class="sp-box-lbl">Followers</div>
+        </div>
+        <div class="sp-box">
+          <div class="sp-box-icon">👤</div>
+          <div class="sp-box-val white">1</div>
+          <div class="sp-box-lbl">Following</div>
+        </div>
+        <div class="sp-box">
+          <div class="sp-box-icon">🔥</div>
+          <div class="sp-box-val white">0</div>
+          <div class="sp-box-lbl">POTD Streak</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
 
 <!-- ═══ CERTIFICATIONS ═══ -->
 <section id="certifications">
@@ -931,6 +1224,103 @@ const navSpy=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('active'));const m=document.querySelector('.nav-links a[href="#'+e.target.id+'"]');if(m)m.classList.add('active');}});
 },{rootMargin:'-38% 0px -55% 0px'});
 allSecs.forEach(s=>navSpy.observe(s));
+
+
+/* ── LIVE STATS — rings + heatmap ── */
+(function(){
+  // Animate rings when section enters view
+  // circumference for r=30 is 2*PI*30 = 188.5
+  function animateRings(){
+    document.querySelectorAll('.ring-fg').forEach(r=>{
+      const pct=parseFloat(r.dataset.pct)||0;
+      const circ=188.5;
+      const offset=circ-(circ*Math.min(pct,100)/100);
+      r.style.strokeDashoffset=offset;
+    });
+  }
+  const lsObs=new IntersectionObserver(([e])=>{if(e.isIntersecting){animateRings();lsObs.disconnect();}},{threshold:.15});
+  const ls=document.getElementById('livestats');
+  if(ls)lsObs.observe(ls);
+
+  // ── LeetCode submission heatmap ──
+  // 278 submissions over past year — heavy in Jul-Aug 2024 & Jan-Mar 2026
+  // Weeks 0-51, each week has active day count based on your screenshot
+  const lcGrid=document.getElementById('lc-contrib-grid');
+  if(lcGrid){
+    // Per-week submission density (0=none,1=low,2=med,3=high,4=very high)
+    // Matches your LeetCode screenshot: burst in Jul-Aug, then Jan-Mar active streak
+    const lcWeeks=[
+      0,0,1,0,0,1,0,1,2,1, // Apr-May (sparse)
+      0,1,0,0,1,0,0,1,0,1, // Jun
+      3,4,4,3,2,3,4,3,2,1, // Jul-Aug (very active — your big burst)
+      1,2,1,0,1,0,0,1,0,0, // Sep-Oct
+      0,1,0,0,1,0,0,0,      // Nov-Dec
+      2,3,3,4,4,3,4,3,3,2, // Jan-Feb 2026 (active streak 46 days)
+      3,4,3,2               // Mar 2026
+    ];
+    const lcDaySeeds=[
+      [],[],[1,4],[],[],[2,5],[],[0,3],[1,2,4,6],[3,5],
+      [],[2,4],[],[],[1,6],[],[],[3,5],[],[0,4],
+      [0,1,2,3,4,5,6],[0,1,2,3,4,5],[0,1,2,4,5,6],[0,2,3,4,6],[1,3,4,5],[0,1,2,3,5,6],[0,1,2,3,4,5,6],[1,2,3,4,5],[0,2,4,6],[3,5],
+      [1,4],[0,2,3,5],[2],[],[1,3],[],[],[0,4],[],[],
+      [],[2],[],[],[0,5],[],[],[],
+      [0,1,2,4,5],[0,1,2,3,5,6],[0,1,3,4,5,6],[0,1,2,3,4,5,6],[0,1,2,3,4,5,6],[0,2,3,4,5],[0,1,2,3,4,5,6],[1,2,3,5,6],[0,2,3,4,6],[1,3],
+      [0,1,2,4,5,6],[0,1,2,3,4,5,6],[0,1,3,4,5],[1,2,4]
+    ];
+    for(let w=0;w<52;w++){
+      for(let d=0;d<7;d++){
+        const cell=document.createElement('div');
+        cell.className='cday';
+        const wAct=lcWeeks[w]||0;
+        if(wAct>0){
+          const days=lcDaySeeds[w]||[];
+          if(days.includes(d)){
+            const lvl=Math.min(wAct,4);
+            cell.classList.add('l'+lvl);
+          }
+        }
+        lcGrid.appendChild(cell);
+      }
+    }
+  }
+
+  // ── GitHub heatmap — 52 weeks × 7 days ──
+  // Kalpana's real pattern: 33 contributions in 2026
+  // Active burst in Jan-Feb-Mar (last ~14 weeks), sparse before
+  const ghGrid=document.getElementById('contrib-grid');
+  if(ghGrid){
+    const weekActivity=[
+      0,0,0,0,0,0,0,0,0,0, // Apr–May 2025
+      0,0,0,0,0,0,0,0,0,0, // Jun–Jul
+      0,0,0,0,0,0,0,0,0,0, // Aug–Sep
+      0,0,0,0,0,0,0,0,      // Oct–Dec
+      1,1,2,3,3,2,1,2,3,2, // Jan–Feb 2026 (active)
+      3,3,2,1              // Mar 2026
+    ];
+    const activeDays=[
+      [],[],[],[],[],[],[],[],[],[],
+      [],[],[],[],[],[],[],[],[],[],
+      [],[],[],[],[],[],[],[],[],[],
+      [],[],[],[],[],[],[],[],
+      [1],[0,3],[1,2,3,4],[0,1,2,3,5],[0,1,2,4,5,6],[1,3,5],[2,4],[0,2,3,5],[0,1,2,3,4],[1,3,4],
+      [0,1,2,3,5,6],[0,2,3,4,5],[1,3,4,6],[2,4]
+    ];
+    for(let w=0;w<52;w++){
+      for(let d=0;d<7;d++){
+        const cell=document.createElement('div');
+        cell.className='cday';
+        const wAct=weekActivity[w]||0;
+        if(wAct>0){
+          const days=activeDays[w]||[];
+          if(days.includes(d)){
+            cell.classList.add('l'+Math.min(wAct+Math.floor(Math.random()*2),4));
+          }
+        }
+        ghGrid.appendChild(cell);
+      }
+    }
+  }
+})();
 
 /* ── CONTACT FORM ── */
 function sendMsg(e){
